@@ -159,3 +159,11 @@ a:hover {
   white-space: pre-wrap;
   background: var(--ifm-code-background);
 }
+
+/* The logo includes the T3X lettering, so it sets its own height. */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  height: 21px;
+  margin-right: 1rem;
+}
