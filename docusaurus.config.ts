@@ -49,10 +49,12 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'T3X',
       logo: {
-        alt: 'T3x Logo',
+        alt: 'T3X',
         src: 'img/logo.svg',
+        srcDark: 'img/logo-dark.svg',
+        width: 68,
+        height: 26,
       },
       items: [
         {
