@@ -53,8 +53,8 @@ const config: Config = {
         alt: 'T3X',
         src: 'img/logo.svg',
         srcDark: 'img/logo-dark.svg',
-        width: 73,
-        height: 21,
+        width: 68,
+        height: 26,
       },
       items: [
         {
