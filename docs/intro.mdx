@@ -10,8 +10,8 @@ import DocBadges from '@site/src/components/DocBadges';
 <DocBadges status="alpha" verified="verified" />
 
 T3X is version control for structured state. It records schema-backed YAML
-changes as deterministic YOps patches, then versions the result with commits,
-diffs, merges, provenance, and generated outputs.
+changes as deterministic YOps patches. You can trace changes to their sources,
+compare committed versions, and merge branches.
 
 These docs are written for users of the future open-source distribution. Current
 alpha availability and package maturity are called out in
@@ -20,7 +20,7 @@ alpha availability and package maturity are called out in
 The shortest way to understand it:
 
 ```text
-source evidence -> YOps patch -> reviewed YAML state -> commit -> leaf output
+source evidence -> YOps patch -> reviewed YAML state -> commit
 ```
 
 This is not a markdown dump and not a chatbot transcript archive. T3X is built
@@ -33,10 +33,10 @@ trusted, replayable project state.
 
 | Surface | What it does | Value |
 | --- | --- | --- |
-| WebUI | Chat, review YOps, inspect Canvas, create Leaf output | Turns loose source material into an auditable workflow |
+| WebUI | Chat, review YOps, and compare committed versions | Turns loose source material into an auditable workflow |
 | YOps | 18 declarative YAML operations | Makes every tree mutation reviewable and replayable |
 | Local alpha | Packaged local entrypoint | Runs the self-hostable product without assembling every package manually |
-| CLI | Preview command path for project -> draft -> YOps -> commit -> leaf | Lets scripts and terminal users drive the same state machine |
+| CLI | Preview command path for project -> draft -> YOps -> commit | Lets scripts and terminal users drive the same state machine |
 | MCP | Preview agent interface with 8 umbrella tools | Lets AI agents capture, edit, commit, diff, merge, and generate through T3X |
 | API | Hono route library and standalone server | Provides the self-hosted backend and extension point for cloud |
 
@@ -75,5 +75,5 @@ boundary.
 - [Quick Start](./quickstart) - run the local source stack.
 - [Local Alpha](./local) - understand the packaged local entrypoint.
 - [YOps](./yops) - read the mutation story and operation board.
-- [WebUI](./webui) - see the full product workflow and screenshot map.
+- [WebUI](./webui) - follow a change from source material to a commit.
 - [MCP Preview](./preview/mcp) - connect T3X to AI agents.

@@ -75,8 +75,6 @@ const sidebars: SidebarsConfig = {
           id: 'webui/workflows',
           label: 'Chat Workspace',
         },
-        'webui/canvas',
-        'webui/leaf',
       ],
     },
     {

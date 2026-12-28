@@ -2,5 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "build",
-  "framework": "docusaurus-2"
+  "framework": "docusaurus-2",
+  "redirects": [
+    { "source": "/webui/canvas", "destination": "/webui", "permanent": true },
+    { "source": "/webui/leaf", "destination": "/webui", "permanent": true }
+  ]
 }
