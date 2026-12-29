@@ -1,54 +1,32 @@
 ---
 slug: /release
-title: Releases
+title: Versions
+description: Which version these docs describe, and what each part promises.
 ---
 
-This page summarizes the public alpha package policy. Package availability,
-runtime assets, and production-readiness are separate concerns.
+T3X is in public alpha. <CurrentVersion />
 
-## Alpha Package Surface
+Every version and what changed in it is on the
+[release page](https://github.com/t3x-dev/t3x-core/releases).
 
-The release package surface is defined by
-[`release/surface.yaml`](https://github.com/t3x-dev/t3x-core/blob/main/release/surface.yaml),
-with [`RELEASE.md`](https://github.com/t3x-dev/t3x-core/blob/main/RELEASE.md)
-as the human-readable release summary. The public alpha surface contains four
-packages:
+## The parts
 
-| Package | Access | Release train | Purpose |
-| --- | --- | --- | --- |
-| `@t3x-dev/local` | Public alpha | Paused | Existing local installer; runtime artifacts remain explicit. |
-| `@t3x-dev/yops` | Public alpha | Active | Deterministic YAML operation engine. |
-| `@t3x-dev/transition` | Public alpha | Active | Transition contracts, replay, identity, and integrity verification. |
-| `@t3x-dev/yschema` | Public alpha | Active | Schema validation for structured state. |
+| Part | Status | Where to find its version |
+| --- | --- | --- |
+| `@t3x-dev/yops` | Public alpha | [npm](https://www.npmjs.com/package/@t3x-dev/yops) |
+| `@t3x-dev/yschema` | Public alpha | [npm](https://www.npmjs.com/package/@t3x-dev/yschema) |
+| `@t3x-dev/transition` | Public alpha | [npm](https://www.npmjs.com/package/@t3x-dev/transition) |
+| The app, API, command line and MCP server | Preview | They come with the source code |
+| `@t3x-dev/local` | Paused | An older build for Apple silicon Macs. [Run T3X from source](/quickstart) instead |
 
-Paused means excluded from default automated release preparation, not private
-or unpublished. Public alpha is not a stable API or production-support promise.
+## What the words mean
 
-For exact versions, consult the package registry and release records rather than
-a shared documentation version banner. GitHub product releases
-(`t3x-v*`) and runtime release assets are separate records; runtime GitHub
-releases are expected for `@t3x-dev/local`, while `@t3x-dev/yops` is consumed
-from npm.
+- **Public alpha.** Made for you to use. Something may still break between versions, and the release
+  notes say so.
+- **Preview.** Ready to try. It may change without notice.
+- **Paused.** Still there, with no new versions.
 
-This page records repository policy, not a live availability probe. If an install
-fails, check the registry, requested version, network, and (for Local) matching
-runtime assets. Do not assume restricted npm access is required. Source
-development remains an alternative for evaluation.
+Use exact version numbers in your own project, so an update never surprises you.
 
-## Preview surfaces
-
-Core, API, storage, CLI, MCP, and runner workflows are documented as internal or
-preview surfaces. They are useful for source development, self-hosted
-evaluation, and integration work, but they are not part of the current
-public alpha package surface. Public package access also does not establish
-hosted Cloud launch readiness.
-
-## Install the packages
-
-```bash
-npm install @t3x-dev/yops
-npm install @t3x-dev/transition @t3x-dev/yschema
-```
-
-`@t3x-dev/local` is an older build for Apple silicon Macs. For the current app,
-[run T3X from source](/quickstart).
+The full rules are in the
+[stability policy](https://github.com/t3x-dev/t3x-core/blob/main/docs/stability.md).

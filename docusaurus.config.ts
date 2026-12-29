@@ -1,6 +1,7 @@
 import type * as Preset from '@docusaurus/preset-classic';
 import type { Config } from '@docusaurus/types';
 import { themes as prismThemes } from 'prism-react-renderer';
+import { VERSION_LABEL } from './src/version';
 
 /** Turn on together with the same setting of t3x.dev, when anyone can sign up. */
 const signUpOpen = process.env.SIGN_UP_OPEN === 'true';
@@ -29,6 +30,19 @@ const config: Config = {
 
   stylesheets: [
     'https://fonts.googleapis.com/css2?family=Geist+Mono&family=Geist:wght@400..700&family=Mona+Sans:wdth,wght@75..125,200..900&display=swap',
+  ],
+
+  plugins: [
+    () => ({
+      name: 't3x-engine-in-the-browser',
+      // Its YAML parser asks for two Node.js modules. It uses buffer for binary values only.
+      configureWebpack: () => ({
+        resolve: {
+          fallback: { buffer: false, process: require.resolve('./plugins/browser-process.cjs') },
+        },
+      }),
+    }),
+    './plugins/llms-txt.ts',
   ],
 
   presets: [
@@ -72,6 +86,7 @@ const config: Config = {
       items: [
         { to: '/', label: 'Docs', position: 'left', activeBaseRegex: '.*' },
         { type: 'search', position: 'left' },
+        { to: '/release', label: VERSION_LABEL, position: 'right', activeBaseRegex: '^$' },
         { href: 'https://github.com/t3x-dev/t3x-core', label: 'GitHub', position: 'right' },
         ...(signUpOpen
           ? [

@@ -4,22 +4,34 @@ const sidebars: SidebarsConfig = {
   docs: [
     {
       type: 'category',
+      label: 'Start here',
+      collapsible: false,
+      items: ['start/what-is-t3x', 'start/how-it-works', 'start/examples', 'start/compare'],
+    },
+    {
+      type: 'category',
       label: 'Use T3X',
       collapsible: false,
       items: ['use/first-change', 'use/read-a-change', 'use/look-back', 'use/share', 'use/limits'],
     },
     {
       type: 'category',
-      label: 'Connect your AI',
-      collapsible: false,
-      items: ['connect/chat-apps', 'connect/permissions', 'connect/agents'],
-    },
-    {
-      type: 'category',
-      label: 'For developers',
+      label: 'Set it up',
       collapsible: false,
       items: [
         'build/quickstart',
+        'connect/chat-apps',
+        'connect/agents',
+        'connect/permissions',
+        'release/deployment',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'The parts',
+      collapsible: false,
+      items: [
+        'parts/index',
         {
           type: 'category',
           label: 'YOps',
@@ -49,15 +61,16 @@ const sidebars: SidebarsConfig = {
           ],
         },
         'build/schemas',
+        'parts/records',
         'build/cli',
         'build/api',
-        {
-          type: 'category',
-          label: 'Releases and security',
-          link: { type: 'doc', id: 'release/index' },
-          items: ['release/deployment', 'release/security', 'release/stability-policy'],
-        },
       ],
+    },
+    {
+      type: 'category',
+      label: 'Versions',
+      collapsible: false,
+      items: ['release/index', 'release/security'],
     },
   ],
 };

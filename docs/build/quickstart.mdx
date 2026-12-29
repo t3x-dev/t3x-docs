@@ -48,6 +48,15 @@ This setup has no sign-in. Read [Run it on a server](/release/deployment) before
 it.
 :::
 
+## Prefer Docker?
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+
+This setup has sign-in turned on. [Run it on a server](/release/deployment) explains the settings.
+
 ## Where your data is
 
 Your projects are in the `.t3x` folder inside `t3x-core`. Copy that folder while T3X is stopped to keep

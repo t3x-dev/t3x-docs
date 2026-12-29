@@ -1,0 +1,55 @@
+---
+slug: /how-it-works
+title: How a change works
+description: Five steps take a sentence to an approved version.
+---
+
+Everything in T3X is one idea: a change is a thing you can hold, read and decide about. Every change
+takes the same five steps, whoever asks for it.
+
+## 1. Say it
+
+> Move the launch one week later.
+
+You say what should be different. So can a colleague, or an AI you connected.
+
+## 2. Make it exact
+
+T3X turns the sentence into exact steps, called [YOps](/yops).
+
+```yaml
+- assert: { path: launch/day, equals: 4 March }
+- set: { path: launch/day, value: 11 March }
+```
+
+An AI may write these steps. It does not apply them. The engine does, and the same steps on the same
+version always give the same result.
+
+The first line is a safety catch. If the day is no longer 4 March, the whole change stops.
+
+## 3. Check it
+
+A [schema](/schemas) holds the rules of your project: what must be there, and which values are allowed.
+A change that breaks a rule is marked before anyone approves it.
+
+## 4. Decide
+
+You see only what is different, and you approve or reject it.
+
+<Change name="Launch day" was="4 March" now="11 March" />
+
+## 5. Remember it
+
+An approved change becomes a new version, called a commit. It keeps the result, the exact steps, and
+who decided. [Going back](/look-back) is a new change too, so nothing is ever lost.
+
+## The words you will meet
+
+| Word | What it means |
+| --- | --- |
+| **Repository** | The home of one project |
+| **State** | What is true in the project right now |
+| **Draft** | Changes only you can see |
+| **Review** | A change waiting for a decision |
+| **Commit** | An approved version |
+| **Branch** | A separate line of work, so you can try something without touching `main` |

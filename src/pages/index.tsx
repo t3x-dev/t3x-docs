@@ -1,8 +1,24 @@
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import type { ReactNode } from 'react';
+import Playground from '../components/Playground';
+
+const DOORS = [
+  ['Make your first change', 'Start a project and approve one change. No code needed.', '/first-change'],
+  ['Connect your AI', 'Let ChatGPT, Codex or your own agent suggest changes.', '/connect'],
+  ['Build with T3X', 'Use the engine in your own code, in about a minute.', '/parts'],
+];
 
 const GROUPS = [
+  {
+    title: 'Start here',
+    pages: [
+      ['What is T3X?', '/what-is-t3x'],
+      ['How a change works', '/how-it-works'],
+      ['Three examples to try', '/examples'],
+      ['How T3X compares', '/compare'],
+    ],
+  },
   {
     title: 'Use T3X',
     pages: [
@@ -14,50 +30,45 @@ const GROUPS = [
     ],
   },
   {
-    title: 'Connect your AI',
+    title: 'Set it up',
     pages: [
+      ['Run it on your computer', '/quickstart'],
       ['Connect the AI you already use', '/connect'],
-      ['What your AI may do', '/connect/permissions'],
       ['Use an agent on your computer', '/connect/agents'],
+      ['What your AI may do', '/connect/permissions'],
+      ['Run it on a server', '/release/deployment'],
     ],
   },
   {
-    title: 'For developers',
+    title: 'The parts',
     pages: [
-      ['Run it on your computer', '/quickstart'],
-      ['YOps, all 18 operations', '/yops/operations'],
+      ['All parts at a glance', '/parts'],
+      ['YOps, 18 exact operations', '/yops'],
       ['Schemas', '/schemas'],
+      ['Records', '/records'],
       ['Command line', '/preview/cli'],
       ['API', '/preview/api'],
-      ['Releases and security', '/release'],
     ],
   },
 ];
 
 export default function Home(): ReactNode {
   return (
-    <Layout description="Make your first change, connect your AI, or build with T3X.">
+    <Layout description="Try a change in T3X, then learn to use it, set it up and build with it.">
       <main className="home">
-        <h1>What do you want to do?</h1>
+        <h1>Change one thing. Keep the rest right.</h1>
+        <p className="lead">
+          Press a request and see what would change. Some are wrong on purpose. The T3X engine runs
+          right here, in your browser.
+        </p>
+        <Playground />
         <div className="doors">
-          <Link to="/first-change">
-            <span>
-              <del>Launch day 4 March</del>
-              <ins>Launch day 11 March</ins>
-            </span>
-            <span>
-              <b>Make your first change</b>
-              Start here. No code needed.
-            </span>
-          </Link>
-          <Link to="/connect">
-            <b>Connect your AI</b>
-            Let ChatGPT, Codex or your own agent suggest changes.
-          </Link>
-          <Link to="/quickstart">
-            <b>Build with T3X</b>
-            Run it yourself, or use the engine in your code.
-          </Link>
+          {DOORS.map(([title, text, to]) => (
+            <Link key={to} to={to}>
+              <b>{title}</b>
+              {text}
+            </Link>
+          ))}
         </div>
         <div className="groups">
           {GROUPS.map(({ title, pages }) => (
