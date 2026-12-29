@@ -73,9 +73,16 @@ const config: Config = {
         { to: '/', label: 'Docs', position: 'left', activeBaseRegex: '.*' },
         { type: 'search', position: 'left' },
         { href: 'https://github.com/t3x-dev/t3x-core', label: 'GitHub', position: 'right' },
-        signUpOpen
-          ? { href: 'https://beta.t3x.dev', label: 'Open T3X', position: 'right', className: 'navbar-button' }
-          : { href: 'https://www.t3x.dev', label: 'About T3X', position: 'right', className: 'navbar-button' },
+        ...(signUpOpen
+          ? [
+              {
+                href: 'https://beta.t3x.dev',
+                label: 'Open T3X',
+                position: 'right' as const,
+                className: 'navbar-button',
+              },
+            ]
+          : []),
       ],
     },
     footer: {
