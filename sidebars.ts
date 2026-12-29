@@ -6,7 +6,13 @@ const sidebars: SidebarsConfig = {
       type: 'category',
       label: 'Start here',
       collapsible: false,
-      items: ['start/what-is-t3x', 'start/how-it-works', 'start/examples', 'start/compare'],
+      items: [
+        'start/overview',
+        'start/what-is-t3x',
+        'start/how-it-works',
+        'start/examples',
+        'start/compare',
+      ],
     },
     {
       type: 'category',

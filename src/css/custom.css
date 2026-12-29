@@ -239,26 +239,15 @@ ins {
 }
 
 /* Front page */
-.home {
-  width: 100%;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: clamp(48px, 6vw, 84px) clamp(18px, 4vw, 48px) clamp(56px, 7vw, 96px);
+.theme-doc-markdown:has(.home) {
+  max-width: 960px;
 }
 .home h1 {
-  max-width: 900px;
-  margin: 0 0 20px;
-  font-size: clamp(38px, 5vw, 68px);
+  --ifm-h1-font-size: clamp(38px, 4.6vw, 64px);
 }
-.home a {
-  color: inherit;
-  text-decoration: none;
-}
-.lead {
-  max-width: 640px;
-  margin-bottom: 32px;
-  color: var(--quiet);
-  font-size: 20px;
+.abstract {
+  max-width: 720px;
+  font-size: 19px;
 }
 .doors {
   display: grid;
@@ -283,8 +272,9 @@ ins {
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
+/* The sidebar shows the same list on wide screens. */
 .groups {
-  display: grid;
+  display: none;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
   gap: 36px;
   margin-top: 72px;
@@ -297,6 +287,13 @@ ins {
   margin: 0 0 8px;
   font-size: 24px;
   letter-spacing: -0.02em;
+}
+.markdown .groups a,
+.markdown .doors a {
+  text-decoration: none;
+}
+.markdown .doors a {
+  color: var(--quiet);
 }
 .groups a {
   display: flex;
@@ -344,6 +341,9 @@ ins {
 }
 
 @media (max-width: 996px) {
+  .groups {
+    display: grid;
+  }
   .navbar .navbar__search-input {
     width: 9rem;
   }
