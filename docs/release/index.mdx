@@ -1,9 +1,7 @@
 ---
-sidebar_position: 3
 slug: /release
+title: Releases
 ---
-
-# Release Status
 
 This page summarizes the public alpha package policy. Package availability,
 runtime assets, and production-readiness are separate concerns.
@@ -45,22 +43,12 @@ evaluation, and integration work, but they are not part of the current
 public alpha package surface. Public package access also does not establish
 hosted Cloud launch readiness.
 
-## Current commands
-
-Source development:
+## Install the packages
 
 ```bash
-git clone https://github.com/t3x-dev/t3x-core.git
-cd t3x-core
-pnpm install
-pnpm dev:api
-pnpm dev:webui
-```
-
-Public package commands (Local additionally depends on its runtime assets):
-
-```bash
-npx -p @t3x-dev/local t3x-local start
 npm install @t3x-dev/yops
 npm install @t3x-dev/transition @t3x-dev/yschema
 ```
+
+`@t3x-dev/local` is an older build for Apple silicon Macs. For the current app,
+[run T3X from source](/quickstart).

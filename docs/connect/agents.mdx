@@ -1,0 +1,55 @@
+---
+slug: /connect/agents
+title: Use an agent on your computer
+description: Run the T3X MCP server next to a T3X on your own machine.
+---
+
+This page is for developers. It connects an MCP client, such as Codex or Cursor, to a T3X that
+[runs on your computer](/quickstart).
+
+:::caution Preview
+Tool names, inputs and sign-in may still change.
+:::
+
+## Build the server
+
+In the `t3x-core` folder:
+
+```bash
+pnpm exec turbo run build --filter=@t3x-dev/mcp
+```
+
+## Add it to your client
+
+Use the full path of your own folder.
+
+```json
+{
+  "mcpServers": {
+    "t3x": {
+      "command": "node",
+      "args": ["/path/to/t3x-core/apps/mcp/dist/index.js"],
+      "env": {
+        "T3X_MCP_BACKEND": "api",
+        "T3X_API_URL": "http://localhost:8000/api",
+        "T3X_TOOLSETS": "core,advanced,transition"
+      }
+    }
+  }
+}
+```
+
+If your T3X asks people to sign in, create a key in **Settings**, then **API tokens**, and add it as
+`T3X_API_KEY`. Opening a private workspace needs a T3X with sign-in turned on. Start both parts of T3X
+with `AUTH_DISABLED=false` for that.
+
+## What it can do
+
+| Tools | What they are for |
+| --- | --- |
+| `core` | Read projects, open a workspace, edit a draft |
+| `advanced` | Compare versions, manage projects and branches |
+| `transition` | Propose, check, decide and commit a change |
+
+The [MCP server guide](https://github.com/t3x-dev/t3x-core/blob/main/apps/mcp/README.md) lists every
+tool and setting, including how to serve it over HTTP.

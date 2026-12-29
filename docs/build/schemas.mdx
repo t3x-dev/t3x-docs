@@ -1,0 +1,49 @@
+---
+slug: /schemas
+title: Schemas
+description: Describe what a project must contain, and let T3X check every change against it.
+---
+
+A schema says what belongs in a project: which parts must be there, and which values are allowed. T3X
+checks every change against it before anyone approves.
+
+In T3X, open **Schema** in your project. Choose **Import schema** to start from a ready-made one, such
+as meeting notes or weekly goals, or **Create schema** to write your own.
+
+## Use it in your code
+
+```bash
+npm install @t3x-dev/yschema
+```
+
+```js
+import { validateTree } from '@t3x-dev/yschema';
+
+const result = validateTree({
+  schema: {
+    yschema: '0.1',
+    name: 'release-plan',
+    nodes: {
+      plan: {
+        required: true,
+        requiredSlots: ['title'],
+        slots: { title: { type: 'string' } },
+      },
+    },
+  },
+  tree: { plan: { title: 'Spring launch' } },
+});
+
+console.log(result.valid);
+```
+
+## How strict it is
+
+| Mode | A field the schema does not know | A wrong value | A missing field |
+| --- | --- | --- | --- |
+| `strict` | Stops the change | Stops the change | Stops the change |
+| `guided` | Warns | Stops the change | Stops the change |
+| `free` | Allows it | Warns | Warns |
+
+`guided` is the default. The
+[package guide](https://github.com/t3x-dev/t3x-core/tree/main/packages/yschema) has every rule.

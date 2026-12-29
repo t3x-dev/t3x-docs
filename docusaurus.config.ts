@@ -1,10 +1,13 @@
-import {themes as prismThemes} from 'prism-react-renderer';
-import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import type { Config } from '@docusaurus/types';
+import { themes as prismThemes } from 'prism-react-renderer';
+
+/** Turn on together with the same setting of t3x.dev, when anyone can sign up. */
+const signUpOpen = process.env.SIGN_UP_OPEN === 'true';
 
 const config: Config = {
-  title: 'T3X Documentation',
-  tagline: 'Version control for structured state',
+  title: 'T3X Docs',
+  tagline: 'If it keeps changing, use T3X',
   favicon: 'img/favicon.svg',
 
   future: {
@@ -24,6 +27,10 @@ const config: Config = {
     locales: ['en'],
   },
 
+  stylesheets: [
+    'https://fonts.googleapis.com/css2?family=Geist+Mono&family=Geist:wght@400..700&family=Mona+Sans:wdth,wght@75..125,200..900&display=swap',
+  ],
+
   presets: [
     [
       'classic',
@@ -32,6 +39,7 @@ const config: Config = {
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
           editUrl: 'https://github.com/t3x-dev/t3x-docs/tree/main/',
+          breadcrumbs: false,
         },
         blog: false,
         theme: {
@@ -41,129 +49,46 @@ const config: Config = {
     ],
   ],
 
+  themes: [
+    [
+      '@easyops-cn/docusaurus-search-local',
+      { docsRouteBasePath: '/', indexBlog: false, hashed: true, highlightSearchTermsOnTargetPage: true },
+    ],
+  ],
+
   themeConfig: {
-    image: 'img/screenshots/chat-light.png',
     colorMode: {
       defaultMode: 'light',
-      disableSwitch: false,
       respectPrefersColorScheme: true,
     },
     navbar: {
       logo: {
-        alt: 'T3X',
+        alt: 'T3X docs',
         src: 'img/logo.svg',
         srcDark: 'img/logo-dark.svg',
-        width: 68,
-        height: 26,
+        width: 72,
+        height: 27,
       },
       items: [
-        {
-          type: 'docSidebar',
-          sidebarId: 'docsSidebar',
-          position: 'left',
-          label: 'Docs',
-        },
-        {
-          to: '/local',
-          label: 'Local',
-          position: 'left',
-        },
-        {
-          to: '/yops',
-          label: 'YOps',
-          position: 'left',
-        },
-        {
-          to: '/webui',
-          label: 'WebUI',
-          position: 'left',
-        },
-        {
-          to: '/preview/cli',
-          label: 'Preview',
-          position: 'left',
-        },
-        {
-          to: '/release',
-          label: 'Release status',
-          position: 'right',
-        },
-        {
-          href: 'https://www.t3x.dev',
-          label: 'Home',
-          position: 'right',
-        },
-        {
-          href: 'https://github.com/t3x-dev/t3x-core',
-          label: 'GitHub',
-          position: 'right',
-        },
+        { to: '/', label: 'Docs', position: 'left', activeBaseRegex: '.*' },
+        { type: 'search', position: 'left' },
+        { href: 'https://github.com/t3x-dev/t3x-core', label: 'GitHub', position: 'right' },
+        signUpOpen
+          ? { href: 'https://beta.t3x.dev', label: 'Open T3X', position: 'right', className: 'navbar-button' }
+          : { href: 'https://www.t3x.dev', label: 'About T3X', position: 'right', className: 'navbar-button' },
       ],
-    },
-    announcementBar: {
-      id: 'public-alpha-release-policy',
-      content:
-        'T3X is in public alpha. See Release Status for package policy, availability, and stability boundaries.',
-      backgroundColor: '#fef3c7',
-      textColor: '#111827',
-      isCloseable: false,
     },
     footer: {
       style: 'dark',
+      logo: { alt: 'T3X', src: 'img/logo-dark.svg', href: 'https://www.t3x.dev', width: 72, height: 27 },
+      copyright: 'Say it “tex”. Open source, in public alpha.',
       links: [
-        {
-          title: 'Documentation',
-          items: [
-            {
-              label: 'Quickstart',
-              to: '/quickstart',
-            },
-            {
-              label: 'Local Alpha',
-              to: '/local',
-            },
-            {
-              label: 'YOps',
-              to: '/yops',
-            },
-            {
-              label: 'Preview',
-              to: '/preview/cli',
-            },
-            {
-              label: 'Release status',
-              to: '/release',
-            },
-          ],
-        },
-        {
-          title: 'Concepts',
-          items: [
-            {
-              label: 'Structured State',
-              to: '/concepts/structured-state',
-            },
-            {
-              label: 'Diff & Merge',
-              to: '/concepts/diff-merge',
-            },
-            {
-              label: 'Import & Export',
-              to: '/concepts/import-export',
-            },
-          ],
-        },
-        {
-          title: 'Links',
-          items: [
-            {
-              label: 'GitHub',
-              href: 'https://github.com/t3x-dev/t3x-core',
-            },
-          ],
-        },
+        { label: 'Website', href: 'https://www.t3x.dev' },
+        { label: 'Limits today', to: '/limits' },
+        { label: 'Security', to: '/release/security' },
+        { label: 'GitHub', href: 'https://github.com/t3x-dev/t3x-core' },
+        { label: 'hi@t3x.dev', href: 'mailto:hi@t3x.dev' },
       ],
-      copyright: `T3X — Version control for structured state`,
     },
     prism: {
       theme: prismThemes.github,
