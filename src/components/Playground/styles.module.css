@@ -1,0 +1,141 @@
+/* Always dark, like the first screen of t3x.dev. */
+.playground {
+  padding: clamp(18px, 3vw, 36px);
+  border: 2px solid transparent;
+  border-radius: 20px;
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgba(183, 155, 255, 0.24), transparent 70%) padding-box,
+    linear-gradient(#17191c, #17191c) padding-box,
+    var(--crystal) border-box;
+  box-shadow: 0 24px 60px -24px rgba(109, 91, 208, 0.5);
+  color: #f4f5f7;
+}
+.playground button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #4b5158;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+.playground button:hover,
+.playground button[aria-pressed='true'] {
+  border-color: #f4f5f7;
+}
+.playground :is(button, summary, textarea):focus-visible {
+  outline: 2px solid #b79bff;
+  outline-offset: 2px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.playground .tabs button[aria-pressed='true'],
+.playground .approve {
+  border-color: #f4f5f7;
+  background: #f4f5f7;
+  color: #17191c;
+  font-weight: 600;
+}
+.project {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 32px clamp(24px, 4vw, 56px);
+}
+.project h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+.project small,
+.field > span:first-child {
+  color: #a9b0b9;
+  font-weight: 400;
+}
+.project small {
+  margin-left: 8px;
+  font-size: 15px;
+}
+.document ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.document strong {
+  display: block;
+  margin-top: 18px;
+  text-transform: capitalize;
+}
+.document li li li {
+  padding-left: 16px;
+}
+.field {
+  display: grid;
+  grid-template-columns: minmax(96px, 0.6fr) 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid #363b42;
+}
+.asks {
+  display: grid;
+  gap: 8px;
+}
+.verdict {
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #2a2e34;
+}
+.verdict p {
+  margin: 0 0 14px;
+}
+.verdict > button {
+  margin-right: 8px;
+}
+.verdict details {
+  margin-top: 14px;
+}
+.verdict summary {
+  min-height: 32px;
+  cursor: pointer;
+}
+.verdict textarea {
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px;
+  border: 1px solid #4b5158;
+  border-radius: 10px;
+  background: #17191c;
+  color: inherit;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 14px;
+  resize: vertical;
+}
+.verdict details p {
+  margin: 0;
+  color: #c5cad1;
+  font-size: 15px;
+}
+.side > h3:not(:first-child) {
+  margin-top: 28px;
+}
+.history {
+  margin: 0;
+  padding-left: 24px;
+}
+.history li {
+  margin: 0;
+  padding: 4px 0;
+}
+.playground .history button {
+  margin-left: 8px;
+  padding: 8px 10px;
+  border: 0;
+  text-decoration: underline;
+}

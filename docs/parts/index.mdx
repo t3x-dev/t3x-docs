@@ -1,0 +1,71 @@
+---
+slug: /parts
+title: The parts of T3X
+description: What each part does, and which one you need.
+---
+
+T3X is a small engine with several ways in. The app, the command line, the API and your AI all make
+changes the same way.
+
+## The engine
+
+Three packages. Each works on its own, with no server, account or AI key.
+
+| Part | What it does | Package |
+| --- | --- | --- |
+| [YOps](/yops) | Makes the exact change | `@t3x-dev/yops` |
+| [Schemas](/schemas) | Checks the result against your rules | `@t3x-dev/yschema` |
+| [Records](/records) | Proves what was changed and decided | `@t3x-dev/transition` |
+
+## The ways in
+
+| Part | Use it to |
+| --- | --- |
+| The app | Read, change and approve in a browser. [Make your first change](/first-change) |
+| [MCP server](/connect/agents) | Let an AI read projects and suggest changes |
+| [Command line](/preview/cli) | Work from a terminal or a script |
+| [API](/preview/api) | Build your own tool on top |
+
+## Use the engine in one minute
+
+```bash
+npm install @t3x-dev/yops @t3x-dev/yschema
+```
+
+Save this as `change.mjs` and run `node change.mjs`:
+
+```js
+import { applyYOps, parseYOpsYaml } from '@t3x-dev/yops';
+import { validateTree } from '@t3x-dev/yschema';
+
+const plan = { launch: { day: '4 March', city: 'Lisbon' } };
+
+const schema = {
+  yschema: '0.1',
+  name: 'launch-plan',
+  strict: true,
+  nodes: {
+    launch: {
+      requiredSlots: ['day'],
+      slots: { day: { type: 'string' }, city: { type: 'string' } },
+    },
+  },
+};
+
+const { ops } = parseYOpsYaml(`
+- assert: { path: launch/day, equals: 4 March }
+- set: { path: launch/day, value: 11 March }
+`);
+
+const result = applyYOps(plan, ops);
+if (!result.ok) throw new Error(result.error.message);
+
+const check = validateTree({ schema, tree: result.doc });
+console.log(check.ready, result.doc);
+```
+
+```text
+true { launch: { day: '11 March', city: 'Lisbon' } }
+```
+
+Run it with a different day in `plan`, and the first step stops the change.

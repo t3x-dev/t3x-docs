@@ -1,33 +1,33 @@
 ---
+slug: /yops/operations
+title: YOps, all 18 operations
+sidebar_label: All 18 operations
 sidebar_position: 2
 ---
 
-# Operation Board
 
-This board is the entry point for the 18 YOps operations. Use it to choose the
-operation family first, then open the operation page for parameters, behavior,
-errors, and examples.
+Find the one you need, then open it for its fields, errors and examples.
 
-## DDL: Structure
+## Structure
 
-| Op | Use it when | Reference |
+| Operation | Use it when | In short |
 | --- | --- | --- |
 | [`define`](./ops/define) | Create a new empty mapping path | Strict container creation |
 | [`drop`](./ops/drop) | Remove a node or subtree that must exist | Strict deletion |
 | [`rename`](./ops/rename) | Rename a key without moving its value | Same-parent key rename |
 
-## DML: Values
+## Values
 
-| Op | Use it when | Reference |
+| Operation | Use it when | In short |
 | --- | --- | --- |
 | [`set`](./ops/set) | Set one scalar, list, or mapping value | Upsert with lazy mapping creation |
 | [`unset`](./ops/unset) | Remove one key but keep the parent | Idempotent key cleanup |
 | [`populate`](./ops/populate) | Fill several fields on the same existing mapping | Multi-field mapping write |
 | [`append`](./ops/append) | Add one item to a sequence | Sequence append |
 
-## DTL: Reshape
+## Reshape
 
-| Op | Use it when | Reference |
+| Operation | Use it when | In short |
 | --- | --- | --- |
 | [`move`](./ops/move) | Relocate a subtree | Source removed, destination created |
 | [`clone`](./ops/clone) | Copy an existing subtree | Deep copy |
@@ -40,29 +40,15 @@ errors, and examples.
 | [`pick`](./ops/pick) | Keep only specific keys | Mapping allowlist |
 | [`omit`](./ops/omit) | Remove specific keys | Mapping denylist |
 
-## DCL: Check
+## Check
 
-| Op | Use it when | Reference |
+| Operation | Use it when | In short |
 | --- | --- | --- |
 | [`assert`](./ops/assert) | Verify state without changing it | Read-only guardrail |
 
-## How To Read The Board
+## Which one do I need?
 
-Use DDL when the shape is wrong. Use DML when the values are wrong. Use DTL when
-the information is present but arranged badly. Use DCL when you need a guardrail
-before later operations continue.
-
-```yaml
-yops:
-  - assert:
-      path: support_escalation_review/refund_policy/threshold
-      equals: Refunds above $100 require manual review
-  - append:
-      path: support_escalation_review/refund_policy/required_evidence
-      value: agent name
-  - unique:
-      path: support_escalation_review/refund_policy/required_evidence
-```
-
-This sequence says: first prove the current threshold is the one we expect, then
-add a new required evidence field, then dedupe the list.
+- A part is missing, or has the wrong name: **Structure**.
+- A value is wrong: **Values**.
+- Everything is there, in the wrong place: **Reshape**.
+- You want to be sure before you change something: **Check**.

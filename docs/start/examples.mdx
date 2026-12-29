@@ -1,0 +1,38 @@
+---
+slug: /examples
+title: Three examples to try
+description: A launch plan, an AI assistant and a server, each changed safely.
+---
+
+Press the requests. Some of them are wrong on purpose. The engine and the rules run in your browser.
+
+## A launch plan
+
+Six people work from one plan. The day, the city and the budget must be the same for all of them.
+
+<Playground example="launch" />
+
+The press note can only be Draft, Ready or Sent. "Finished" sounds fine to a person, and it would have
+broken every list that looks for "Sent".
+
+## An AI assistant
+
+The instructions of an assistant change every week. One careless edit, and it approves refunds it
+should not.
+
+<Playground example="assistant" />
+
+The rule about large refunds can be changed. It cannot be removed, and "Approve" is not an answer it
+accepts.
+
+## A server
+
+One misspelled word in a settings file can go unnoticed until the server restarts.
+
+<Playground example="compose" />
+
+Docker Compose support is [partial today](/limits): image, ports, environment and restart.
+
+## Make one of your own
+
+[Start a project](/first-change), or [use the engine in your code](/parts).

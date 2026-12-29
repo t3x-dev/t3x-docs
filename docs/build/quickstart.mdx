@@ -1,0 +1,63 @@
+---
+slug: /quickstart
+title: Run it on your computer
+description: Start T3X from source with your data in a folder on your own machine.
+---
+
+T3X is open source. It runs on your computer and keeps your data in a folder there. You need no account
+and no database setup.
+
+## Before you start
+
+Install [Node.js](https://nodejs.org) 20 or newer and [pnpm](https://pnpm.io/installation) 10 or newer.
+
+## Get T3X
+
+```bash
+git clone https://github.com/t3x-dev/t3x-core.git
+cd t3x-core
+pnpm install
+```
+
+## Start it
+
+Use two terminals, both inside the `t3x-core` folder.
+
+```bash
+pnpm dev:api
+```
+
+```bash
+pnpm dev:webui
+```
+
+Open [localhost:3000](http://localhost:3000) and [make your first change](/first-change).
+
+## Turn on AI
+
+Everything except the chat works without AI. To chat, copy the settings file:
+
+```bash
+cp .env.example .env
+```
+
+Add your OpenAI or Anthropic key to the new `.env` file, then start `pnpm dev:api` again.
+
+:::caution Keep it on your own machine
+This setup has no sign-in. Read [Run it on a server](/release/deployment) before other people can reach
+it.
+:::
+
+## Prefer Docker?
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+
+This setup has sign-in turned on. [Run it on a server](/release/deployment) explains the settings.
+
+## Where your data is
+
+Your projects are in the `.t3x` folder inside `t3x-core`. Copy that folder while T3X is stopped to keep
+a backup.

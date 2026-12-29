@@ -1,9 +1,7 @@
 ---
-sidebar_position: 4
 slug: /release/deployment
+title: Run it on a server
 ---
-
-# Deployment Guide
 
 This guide describes the alpha and preview deployment paths for the open-source
 T3X repository. It does not describe the managed SaaS deployment.
@@ -13,13 +11,11 @@ T3X repository. It does not describe the managed SaaS deployment.
 | Path | Command | Intended use |
 | --- | --- | --- |
 | Source development | `pnpm dev:api` and `pnpm dev:webui` | Contributor and implementation work |
-| Local alpha package | `npx -p @t3x-dev/local t3x-local start` | Public alpha evaluation; verify runtime assets, release train paused |
 | Docker Compose preview | `docker compose up -d --build` | Preview self-hosted WebUI + API + Postgres evaluation |
 
 ## Docker Self-Hosting Preview
 
-Docker Compose is a preview evaluation path. It is not the primary promised
-entry point for users.
+This is a preview, good for trying T3X with a few people.
 
 Docker Compose starts:
 

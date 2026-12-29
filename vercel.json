@@ -4,7 +4,25 @@
   "outputDirectory": "build",
   "framework": "docusaurus-2",
   "redirects": [
-    { "source": "/webui/canvas", "destination": "/webui", "permanent": true },
-    { "source": "/webui/leaf", "destination": "/webui", "permanent": true }
+    { "source": "/webui", "destination": "/first-change", "permanent": true },
+    { "source": "/webui/canvas", "destination": "/first-change", "permanent": true },
+    { "source": "/webui/leaf", "destination": "/first-change", "permanent": true },
+    { "source": "/webui/workflows", "destination": "/read-a-change", "permanent": true },
+    { "source": "/local", "destination": "/quickstart", "permanent": true },
+    { "source": "/release/stability-policy", "destination": "/release", "permanent": true },
+    { "source": "/concepts/structured-state", "destination": "/how-it-works", "permanent": true },
+    { "source": "/concepts/turns-and-commits", "destination": "/how-it-works", "permanent": true },
+    { "source": "/concepts/branching", "destination": "/how-it-works", "permanent": true },
+    { "source": "/concepts/diff-merge", "destination": "/read-a-change", "permanent": true },
+    { "source": "/concepts/import-export", "destination": "/limits", "permanent": true },
+    { "source": "/preview/mcp", "destination": "/connect/agents", "permanent": true },
+    { "source": "/preview/runner", "destination": "/limits", "permanent": true },
+    { "source": "/release/stability", "destination": "/release", "permanent": true },
+    { "source": "/release/limitations", "destination": "/limits", "permanent": true },
+    { "source": "/api", "destination": "/preview/api", "permanent": true },
+    { "source": "/api/:page", "destination": "/preview/api", "permanent": true },
+    { "source": "/cli", "destination": "/preview/cli", "permanent": true },
+    { "source": "/cli/:page", "destination": "/preview/cli", "permanent": true },
+    { "source": "/use-cases/:page", "destination": "/examples", "permanent": true }
   ]
 }

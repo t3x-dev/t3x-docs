@@ -1,0 +1,40 @@
+---
+slug: /preview/cli
+title: Command line
+description: Use T3X from a terminal or a script.
+---
+
+:::caution Preview
+Commands may still change. The command line is part of the source code and is not on npm yet.
+:::
+
+The command line talks to a T3X that is already running, so [start one first](/quickstart).
+
+## Build it
+
+In the `t3x-core` folder:
+
+```bash
+pnpm exec turbo run build --filter=@t3x-dev/cli
+alias t3x="node $PWD/apps/cli/dist/index.js"
+```
+
+## Point it at your T3X
+
+```bash
+t3x config set api-url http://localhost:8000/api
+```
+
+If your T3X has sign-in, add a key from **Settings**, then **API tokens**:
+
+```bash
+t3x auth use-key YOUR_KEY
+t3x auth check
+```
+
+The settings are kept in `~/.t3x/config.json`. `T3X_API_URL` and `T3X_API_KEY` win over that file.
+
+## Propose a change
+
+`t3x transition` follows the same steps as the app: propose, review, decide and commit. The
+[command line guide](https://github.com/t3x-dev/t3x-core/blob/main/apps/cli/README.md) shows each one.

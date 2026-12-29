@@ -21,3 +21,6 @@ npm run build
 ```
 
 The site is currently deployed at <https://docs.t3x.dev>.
+
+Set `SIGN_UP_OPEN=true` when anyone can sign up. The header then shows an "Open T3X" button.
+The website has the same switch, `VITE_SIGN_UP_OPEN`.

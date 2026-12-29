@@ -1,0 +1,39 @@
+---
+slug: /read-a-change
+title: Read and approve a change
+description: What the colors and checks mean, and what each button does.
+---
+
+Every change waits for a person or a rule you set. This is how to read one quickly.
+
+## Look at the colors
+
+<Change name="Launch day" was="4 March" now="11 March" />
+<Change name="Live stream" was="Yes, at 10:00" />
+<Change name="Press note" now="Ready for review" />
+
+- **Red** is what goes.
+- **Green** is what comes.
+- Anything not listed stays exactly as it was.
+
+## Look at the checks
+
+T3X checks each change before you decide.
+
+| Check | What it tells you |
+| --- | --- |
+| Object integrity | The change was not altered after it was prepared |
+| Exact replay | Doing it again gives the same result |
+| Schema validation | The result fits the rules of your project |
+
+## Decide
+
+| Choose | What happens |
+| --- | --- |
+| **Approve and commit** | The change becomes the current version |
+| **Commit with override** | A check failed, and you accept it with a written reason |
+| **Reject change** | Nothing changes, and the decision is kept |
+| **Edit draft** | You go back and adjust it first |
+
+If someone else changed the project while you were reading, T3X asks you to look again before you
+approve.

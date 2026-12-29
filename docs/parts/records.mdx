@@ -1,0 +1,33 @@
+---
+slug: /records
+title: Records
+description: How T3X proves what was changed and who decided.
+---
+
+Every approved change leaves a record that can be checked later. The `@t3x-dev/transition` package
+reads and checks these records without the app, a server or an AI.
+
+```bash
+npm install @t3x-dev/transition
+```
+
+## What is in a record
+
+| Object | What it holds |
+| --- | --- |
+| **State** | The project at one moment |
+| **Effect** | The exact change |
+| **Statement** | What someone claimed or decided, such as a proposal or an approval |
+| **Commit** | The result, tied to the objects above |
+
+Each object is named by a digest of its own content. Change one character and the name no longer
+matches, so a record cannot be edited without anyone noticing.
+
+## What you can check
+
+- **Identity.** Does this object match its name?
+- **Replay.** Does the same change on the same version give the same result?
+- **Integrity.** Does the commit lead back to everything it claims?
+
+The [package guide](https://github.com/t3x-dev/t3x-core/tree/main/packages/transition) shows the
+functions for each one.
