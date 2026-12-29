@@ -29,9 +29,9 @@ What this gives the user:
 
 ## 2. Capture source
 
-The `/chat` view is the first workspace. Paste a prompt, transcript, release
-note, or product discussion into the composer. T3X keeps the source material in
-the conversation instead of hiding it behind the extracted result.
+Open **Workspace** in the repository and paste a prompt, transcript, release
+note, or product discussion into the chat composer. T3X keeps the source
+material in the conversation so you can refer to it as you review changes.
 
 <img
   className="docScreenshot"
@@ -183,15 +183,9 @@ This is the point where T3X becomes more like version control than chat history.
 
 ## 8. Reuse the commit
 
-After committing, the same state can feed:
-
-- a Canvas inspection view,
-- a structured diff or merge workflow,
-- a Leaf output,
-- future chats that inherit committed context.
-
-The user does not need to re-extract the same source each time. The commit is
-the reusable unit.
+Use the commit to compare versions, merge changes, or start a new chat with
+the committed state as context. You can reuse that version without extracting
+the original source again.
 
 ## Workflow checkpoints
 
@@ -207,6 +201,5 @@ the reusable unit.
 | YOps edited | "Is the operation log exact?" | YOps editor and materialized preview |
 | YAML edited | "Is the output tree exact?" | Output YAML editor and materialized preview |
 | Commit named | "What should this reviewed version be called?" | Commit confirmation dialog |
-| Commit created | "What is the stable version?" | Canvas graph, commit audit, and history |
+| Commit created | "What is the stable version?" | Commit audit and history |
 | Versions compared | "What state changed between these commits?" | Structured diff and merge workspace |
-| Output generated | "Did the artifact preserve the committed state?" | Leaf coverage and assertions |

@@ -28,9 +28,7 @@ workflows.
 - pnpm 10+ if you want the source-development path
 - Docker if you want the Docker preview path
 
-The core engine and YOps do not require a model provider key. The WebUI also
-includes a fixture demo path, so you can inspect the interface without a key
-during local development.
+The core engine and YOps do not require a model provider key.
 
 ## Run From Source
 
@@ -47,7 +45,7 @@ pnpm dev:webui
 
 Open the URLs printed by the dev servers:
 
-- WebUI: go to `/chat` on the WebUI URL.
+- Open the WebUI URL, choose a repository, and select **Workspace**.
 - API: use the API URL printed by `pnpm dev:api`.
 - API reference: append `/api/docs` to the API URL.
 - OpenAPI JSON: append `/api/openapi.json` to the API URL.
@@ -142,24 +140,6 @@ with `AUTH_DISABLED=true` to an untrusted network. Before sharing a host,
 review [Deployment](./release/deployment) for auth, backups, TLS, logs, and
 provider key handling.
 :::
-
-## Try The Guided WebUI Demo
-
-Open the WebUI URL exposed by your dev server or Docker host, then go to:
-
-```text
-/chat?introDemo=1
-```
-
-The demo uses recorded fixture data. It walks through:
-
-1. Create a project.
-2. Paste or prefill source material.
-3. Open Workspace.
-4. Extract a staged YOps proposal.
-5. Apply the YOps into a materialized tree.
-6. Move to Canvas.
-7. Open a Leaf output artifact.
 
 ## CLI And MCP Preview
 
