@@ -1,0 +1,55 @@
+---
+slug: /schemas/rules/minimum
+title: Minimum
+description: "The number has to be this or more."
+sidebar_position: 4
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+The number has to be this or more.
+
+| In a schema | For |
+| --- | --- |
+| `minimum` | Numbers |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      people: {type: integer, minimum: 1}
+```
+
+This fits:
+
+```yaml
+trip:
+  people: 1
+```
+
+```yaml
+trip:
+  people: 4
+```
+
+This does not fit:
+
+```yaml
+trip:
+  people: 0
+```
+
+The number is below 1.
+
+## Good to know
+
+- The minimum itself fits.
+- Use it with Maximum for a range.
+- It stops a commit, or only warns when it stands under `warn`.
+- A field that is left out does not break it. Add Required when the value must be there.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the field and choose **Add rule**.

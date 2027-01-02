@@ -4,11 +4,83 @@ title: Schemas
 description: Describe what a project must contain, and let T3X check every change against it.
 ---
 
-A schema says what belongs in a project: which parts must be there, and which values are allowed. T3X
-checks every change against it before anyone approves.
+import Link from '@docusaurus/Link';
 
-In T3X, open **Schema** in your project. Choose **Import schema** to start from a ready-made one, such
-as meeting notes or weekly goals, or **Create schema** to write your own.
+A schema says what belongs in a project. It has two parts:
+
+- **Rules** are checked. A date has to be a date, and a booked trip needs a reference.
+- **Meaning** is never checked. It tells people and AI what a field is for.
+
+<div className="doors">
+  <Link to="/schemas/rules"><b>All rules</b><span>One page for each rule, with an example that fits and one that does not.</span></Link>
+  <Link to="/schemas/meaning"><b>Meaning</b><span>Descriptions, other words for a field, and the question to ask when it is missing.</span></Link>
+</div>
+
+## A small example
+
+```yaml
+yschema: "0.1"
+name: trip
+nodes:
+  trip:
+    requiredSlots: [start, end]
+    slots:
+      start: { type: string, format: date, description: The first day }
+      end: { type: string, format: date }
+      status: { enum: [to_book, booked] }
+      reference: { type: string }
+      goal: { type: string, warn: { maxWords: 12 } }
+rules:
+  - id: dates
+    kind: condition
+    at: trip
+    check: on_or_after
+    fields: [end, start]
+  - id: reference
+    kind: needed_when
+    at: trip
+    field: reference
+    when: status
+    is: [booked]
+```
+
+T3X reads it like this:
+
+| Field | Rules |
+| --- | --- |
+| start | [Date](/schemas/rules/type), [Required](/schemas/rules/required) |
+| end | Date, Required. [Compare](/schemas/rules/compare): end on or after start |
+| status | [Allowed values](/schemas/rules/allowed-values): to_book, booked |
+| reference | Text. [Needed when](/schemas/rules/needed-when): reference, if status is booked |
+| goal | Text. [Maximum words](/schemas/rules/maximum-words): 12, only warns |
+
+A `node` is a section, and a `slot` is a field.
+
+## Stop or warn
+
+Every rule is one of two kinds:
+
+- **It stops a commit.** This is the normal kind.
+- **It only warns.** T3X tells you, and the commit still works. Put the limit under `warn`, or give a
+  rule between fields `level: warn`.
+
+One field can have both for the same limit: warn above 12 words, and stop above 40.
+
+## How rules work together
+
+1. **A rule says one thing.** "At most 12 words" is one rule, "needed when booked" is another.
+2. **All rules hold.** There is no "and" to write.
+3. **"Or" stays inside one rule,** such as the list in Allowed values.
+4. **Anything unusual is an [own function](/schemas/rules/own-function).** It is data, and it brings its
+   own examples.
+
+## Make one in T3X
+
+Open **Schema** in your project. Choose **Import schema** to start from a ready-made one, or **Create
+schema** to write your own.
+
+To read a rule, open a field and press the rule. It shows what the rule does, with an example. To change
+the rules, choose **Edit**, open a field and choose **Add rule**.
 
 ## Use it in your code
 
@@ -37,20 +109,11 @@ const result = validateTree({
 console.log(result.valid);
 ```
 
-## How strict it is
+## The published package
 
-| Mode | A field the schema does not know | A wrong value | A missing field |
-| --- | --- | --- | --- |
-| `strict` | Stops the change | Stops the change | Stops the change |
-| `guided` | Warns | Stops the change | Stops the change |
-| `free` | Allows it | Warns | Warns |
+These pages describe the current code of T3X. The package on npm, version 1.3.1, is older. It does not
+have checked formats, rules that only warn, rules inside lists, comparisons, Needed when, Points to or own
+functions yet, and it writes `strict: true` instead of `mode: strict`.
 
-`guided` is the default.
-
-## What it does not check yet
-
-The published package does not look inside lists. A wrong item in a list of ports can pass. The next
-version is being built to check them.
-
-The
-[package guide](https://github.com/t3x-dev/t3x-core/tree/main/packages/yschema) has every rule.
+The [package guide](https://github.com/t3x-dev/t3x-core/tree/main/packages/yschema) has more for
+developers.

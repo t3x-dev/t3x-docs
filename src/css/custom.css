@@ -272,6 +272,21 @@ ins {
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
+/* Many small cards on one page. */
+.doors:not(.home *) {
+  margin: 0 0 var(--ifm-leading);
+}
+.doors.rules > a {
+  padding: 18px 20px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.doors.rules b {
+  margin-bottom: 4px;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
 /* The sidebar shows the same list on wide screens. */
 .groups {
   display: none;

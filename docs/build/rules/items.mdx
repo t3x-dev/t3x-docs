@@ -1,0 +1,57 @@
+---
+slug: /schemas/rules/items
+title: Items
+description: "What each item of the list has to be. Every item follows the same rules."
+sidebar_position: 10
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+What each item of the list has to be. Every item follows the same rules.
+
+| In a schema | For |
+| --- | --- |
+| `items` | Lists |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      hotels:
+        type: array
+        items:
+          type: object
+          requiredProperties: [name]
+          properties:
+            name: {type: string}
+            nights: {type: integer, minimum: 1}
+```
+
+This fits:
+
+```yaml
+trip:
+  hotels: [{name: Sora Inn, nights: 3}]
+```
+
+This does not fit:
+
+```yaml
+trip:
+  hotels: [{nights: 3}]
+```
+
+The first item has no name.
+
+## Good to know
+
+- An item can be one value, or a group with parts of its own.
+- `requiredProperties` names the parts that every item needs.
+- A message names the exact item, such as `trip/hotels/0/name`. The first item is 0.
+- Without this rule, T3X does not look inside the list.
+
+## Add it in T3X
+
+The Schema page shows this rule. To change it, choose **Edit** and then **Edit as YAML**.

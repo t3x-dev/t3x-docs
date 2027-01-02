@@ -1,0 +1,56 @@
+---
+slug: /schemas/rules/allowed-values
+title: Allowed values
+description: "The value has to be one of the values in this list."
+sidebar_position: 2
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+The value has to be one of the values in this list.
+
+| In a schema | For |
+| --- | --- |
+| `enum` | Text and numbers |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      status: {enum: [to_book, booked]}
+```
+
+This fits:
+
+```yaml
+trip:
+  status: booked
+```
+
+This does not fit:
+
+```yaml
+trip:
+  status: paid
+```
+
+```yaml
+trip:
+  status: Booked
+```
+
+The value is not in the list.
+
+## Good to know
+
+- Capital letters count: `Booked` is not `booked`.
+- The list has at least one value.
+- `choices` can explain what each value means. Nothing checks that text.
+- It stops a commit, or only warns when it stands under `warn`.
+- A field that is left out does not break it. Add Required when the value must be there.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the field and choose **Add rule**.

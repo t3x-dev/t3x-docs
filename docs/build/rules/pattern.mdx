@@ -1,0 +1,56 @@
+---
+slug: /schemas/rules/pattern
+title: Pattern
+description: "The text has to match this shape."
+sidebar_position: 9
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+The text has to match this shape.
+
+| In a schema | For |
+| --- | --- |
+| `pattern` | Text |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      code: {type: string, pattern: '^[A-Z]{3}$'}
+```
+
+This fits:
+
+```yaml
+trip:
+  code: KIX
+```
+
+This does not fit:
+
+```yaml
+trip:
+  code: Osaka
+```
+
+```yaml
+trip:
+  code: kix
+```
+
+The text is not three capital letters.
+
+## Good to know
+
+- It is written as a regular expression. T3X says simple ones in words, such as 3 capital letters.
+- Start with `^` and end with `$` to check the whole text. Without them, a part that matches is enough.
+- For a date, an email or a web address, choose the type instead.
+- It stops a commit, or only warns when it stands under `warn`.
+- A field that is left out does not break it. Add Required when the value must be there.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the field and choose **Add rule**.

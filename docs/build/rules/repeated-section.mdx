@@ -1,0 +1,52 @@
+---
+slug: /schemas/rules/repeated-section
+title: Repeated section
+description: "The section holds many entries with names, and each one has the same fields."
+sidebar_position: 16
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+The section holds many entries with names, and each one has the same fields.
+
+| In a schema | For |
+| --- | --- |
+| `repeated` | Sections |
+
+## Example
+
+```yaml
+nodes:
+  hotels:
+    repeated: true
+    requiredSlots: [nights]
+    slots:
+      nights: {type: integer}
+```
+
+This fits:
+
+```yaml
+hotels:
+  sora_inn: {nights: 3}
+  umi_house: {nights: 2}
+```
+
+This does not fit:
+
+```yaml
+hotels:
+  sora_inn: {}
+```
+
+The entry sora_inn has no nights.
+
+## Good to know
+
+- The name of each entry is its key, so two entries cannot have the same name.
+- A rule between fields can look at every entry, with `at: hotels/*`.
+- It cannot have sections inside.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the section and choose **Add rule**.

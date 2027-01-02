@@ -1,0 +1,64 @@
+---
+slug: /schemas/rules/points-to
+title: Points to
+description: "The value has to be the name of something that is in a list or a repeated section."
+sidebar_position: 19
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+The value has to be the name of something that is in a list or a repeated section.
+
+| In a schema | For |
+| --- | --- |
+| `check: points_to` | A field and a list |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      hotel: {type: string}
+  hotels:
+    repeated: true
+    slots:
+      nights: {type: integer}
+rules:
+  - id: hotel
+    kind: condition
+    at: trip
+    check: points_to
+    fields: [hotel, /hotels]
+```
+
+This fits:
+
+```yaml
+trip:
+  hotel: sora_inn
+hotels:
+  sora_inn: {nights: 3}
+```
+
+This does not fit:
+
+```yaml
+trip:
+  hotel: umi_house
+hotels:
+  sora_inn: {nights: 3}
+```
+
+There is no hotel called umi_house.
+
+## Good to know
+
+- In a list of groups, the third name says which part to look in: `[hotel, /hotels, name]`.
+- A name that starts with a slash starts at the top of the document.
+- When the list changes, the rule is checked again. A hotel that is still used cannot just go.
+- It stops a commit, or only warns with `level: warn`.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the field and choose **Add rule**.

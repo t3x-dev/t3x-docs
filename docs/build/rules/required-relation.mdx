@@ -1,0 +1,54 @@
+---
+slug: /schemas/rules/required-relation
+title: Required relation
+description: "Two parts of the document need a named connection between them."
+sidebar_position: 21
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+Two parts of the document need a named connection between them.
+
+| In a schema | For |
+| --- | --- |
+| `kind: required_relation` | Two sections |
+
+## Example
+
+```yaml
+nodes:
+  problem:
+    slots:
+      text: {type: string}
+  solution:
+    slots:
+      text: {type: string}
+relationTypes: {solves: {from: solution, to: problem}}
+rules:
+  - id: solved
+    kind: required_relation
+    relationType: solves
+    from: solution
+    to: problem
+```
+
+With these values, it depends on what stands beside them:
+
+```yaml
+problem:
+  text: Late trains
+solution:
+  text: Book earlier
+```
+
+Nothing says that the solution solves the problem.
+
+## Good to know
+
+- The kind of connection, such as solves, comes from the Relations of the schema.
+- It looks at the connections and not at the values, so the same values fit once the connection is there.
+- With `/*` it looks at the entries of a repeated section, and asks for at least one connection.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit** and open the **Rules** tab.

@@ -1,0 +1,50 @@
+---
+slug: /schemas/rules/maximum-length
+title: Maximum length
+description: "A text has at most this many characters. A list has at most this many items."
+sidebar_position: 7
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+A text has at most this many characters. A list has at most this many items.
+
+| In a schema | For |
+| --- | --- |
+| `maxLength` | Text and lists |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      title: {type: string, maxLength: 12}
+```
+
+This fits:
+
+```yaml
+trip:
+  title: Kyoto 2027
+```
+
+This does not fit:
+
+```yaml
+trip:
+  title: Two weeks in Japan
+```
+
+The text is longer than 12 characters.
+
+## Good to know
+
+- In a list the name is Maximum items, and it counts the items.
+- Spaces count as characters.
+- It stops a commit, or only warns when it stands under `warn`.
+- A field that is left out does not break it. Add Required when the value must be there.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the field and choose **Add rule**.

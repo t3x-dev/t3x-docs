@@ -1,0 +1,50 @@
+---
+slug: /schemas/rules/maximum-words
+title: Maximum words
+description: "The text has at most this many words."
+sidebar_position: 8
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+The text has at most this many words.
+
+| In a schema | For |
+| --- | --- |
+| `maxWords` | Text |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      goal: {type: string, maxWords: 4}
+```
+
+This fits:
+
+```yaml
+trip:
+  goal: See Kyoto in spring
+```
+
+This does not fit:
+
+```yaml
+trip:
+  goal: See Kyoto and Nara in spring
+```
+
+The text has 6 words.
+
+## Good to know
+
+- Words are separated by spaces. Chinese and Japanese text has no spaces, so use Maximum length there.
+- This word is from T3X. Other JSON Schema tools skip it.
+- It stops a commit, or only warns when it stands under `warn`.
+- A field that is left out does not break it. Add Required when the value must be there.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the field and choose **Add rule**.

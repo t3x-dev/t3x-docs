@@ -1,0 +1,50 @@
+---
+slug: /schemas/rules/required
+title: Required
+description: "The field or section has to be there."
+sidebar_position: 12
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+The field or section has to be there.
+
+| In a schema | For |
+| --- | --- |
+| `requiredSlots` | Fields and sections |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    requiredSlots: [start]
+    slots:
+      start: {type: string}
+```
+
+This fits:
+
+```yaml
+trip:
+  start: '2027-04-10'
+```
+
+This does not fit:
+
+```yaml
+trip: {}
+```
+
+The trip has no start.
+
+## Good to know
+
+- A section lists its required fields in `requiredSlots`. A section itself says `required: true`.
+- A required field inside an optional section is only needed when the section is there.
+- An empty text is a value. Add Minimum length 1 when it must say something.
+- A field without this rule is Optional.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the field and tick **Required**. Then choose whether a missing value stops a commit or only warns.

@@ -1,0 +1,41 @@
+---
+slug: /schemas/rules/source-required
+title: Source required
+description: "Every value has to say where it comes from, such as a chat, a file or a web page."
+sidebar_position: 14
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+Every value has to say where it comes from, such as a chat, a file or a web page.
+
+| In a schema | For |
+| --- | --- |
+| `provenanceRequired` | Fields |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      price: {type: string, provenanceRequired: true}
+```
+
+With these values, it depends on what stands beside them:
+
+```yaml
+trip:
+  price: 4200.00 AUD
+```
+
+Nobody said where the price comes from. The same value with a source fits.
+
+## Good to know
+
+- It looks at the source and not at the value, so the same value fits with a source and breaks the rule without one.
+- When only a source is missing, a person can choose Commit without a source and give a reason.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the field and choose **Add rule**.

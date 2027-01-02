@@ -1,0 +1,51 @@
+---
+slug: /schemas/rules/minimum-length
+title: Minimum length
+description: "A text needs at least this many characters. A list needs at least this many items."
+sidebar_position: 6
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+A text needs at least this many characters. A list needs at least this many items.
+
+| In a schema | For |
+| --- | --- |
+| `minLength` | Text and lists |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      goal: {type: string, minLength: 10}
+```
+
+This fits:
+
+```yaml
+trip:
+  goal: See Kyoto in spring
+```
+
+This does not fit:
+
+```yaml
+trip:
+  goal: Rest
+```
+
+The text is shorter than 10 characters.
+
+## Good to know
+
+- In a list the name is Minimum items, and it counts the items.
+- Spaces count as characters.
+- A minimum of 1 says that the text cannot be empty.
+- It stops a commit, or only warns when it stands under `warn`.
+- A field that is left out does not break it. Add Required when the value must be there.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the field and choose **Add rule**.
