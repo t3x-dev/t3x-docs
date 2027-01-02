@@ -2,7 +2,7 @@
 slug: /schemas/rules/points-to
 title: Points to
 description: "The value has to be the name of something that is in a list or a repeated section."
-sidebar_position: 19
+sidebar_position: 18
 ---
 
 {/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
@@ -57,7 +57,7 @@ There is no hotel called umi_house.
 - In a list of groups, the third name says which part to look in: `[hotel, /hotels, name]`.
 - A name that starts with a slash starts at the top of the document.
 - When the list changes, the rule is checked again. A hotel that is still used cannot just go.
-- It stops a commit, or only warns with `level: warn`.
+- It is an error. With `level: warn` it is a warning.
 
 ## Add it in T3X
 

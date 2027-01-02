@@ -2,7 +2,7 @@
 slug: /schemas/rules/needed-when
 title: Needed when
 description: "A field has to be there only when another field has a certain value."
-sidebar_position: 18
+sidebar_position: 17
 ---
 
 {/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
@@ -57,7 +57,7 @@ The trip is booked and has no reference.
 - More than one value in `is` means "or": booked or paid.
 - Without `is`, the field is needed as soon as the other one is filled in.
 - Both fields are in the same section.
-- It stops a commit, or only warns with `level: warn`.
+- It is an error. With `level: warn` it is a warning.
 
 ## Add it in T3X
 

@@ -43,8 +43,9 @@ The trip has no start.
 - A section lists its required fields in `requiredSlots`. A section itself says `required: true`.
 - A required field inside an optional section is only needed when the section is there.
 - An empty text is a value. Add Minimum length 1 when it must say something.
+- It is an error. Under `warn` it is a warning, for something that most documents have.
 - A field without this rule is Optional.
 
 ## Add it in T3X
 
-Open **Schema**, choose **Edit**, open the field and tick **Required**. Then choose whether a missing value stops a commit or only warns.
+Open **Schema**, choose **Edit**, open the field and tick **Required**. Switch it between Error and Warning at its top right.

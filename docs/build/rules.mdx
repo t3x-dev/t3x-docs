@@ -8,7 +8,7 @@ import Link from '@docusaurus/Link';
 
 {/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
 
-T3X has 21 rules. Each one has one name, and it looks the same everywhere: the name, then its value, such as **Allowed values: to_book, booked**.
+T3X has 20 rules. Each one has one name, and it looks the same everywhere: the name, then its value, such as **Allowed values: to_book, booked**.
 
 ## On a value
 
@@ -30,7 +30,6 @@ T3X has 21 rules. Each one has one name, and it looks the same everywhere: the n
 
 <div className="doors rules">
   <Link to="/schemas/rules/required"><b>Required</b><span>The field or section has to be there.</span></Link>
-  <Link to="/schemas/rules/expected"><b>Expected</b><span>The field should be there. Without it T3X warns, and the commit still works.</span></Link>
   <Link to="/schemas/rules/source-required"><b>Source required</b><span>Every value has to say where it comes from, such as a chat, a file or a web page.</span></Link>
   <Link to="/schemas/rules/other-fields"><b>Other fields</b><span>Whether a section takes fields that the schema does not name.</span></Link>
   <Link to="/schemas/rules/repeated-section"><b>Repeated section</b><span>The section holds many entries with names, and each one has the same fields.</span></Link>

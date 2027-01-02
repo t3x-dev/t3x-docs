@@ -2,7 +2,7 @@
 slug: /schemas/rules/compare
 title: Compare
 description: "One value has to come after, before, above or below another value, or be the same."
-sidebar_position: 17
+sidebar_position: 16
 ---
 
 {/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
@@ -53,7 +53,7 @@ The trip ends before it starts.
 - Numbers: `at_least`, `more_than`, `at_most`, `less_than`. Any two values: `same_as`.
 - Read it as a sentence: first field, comparison, second field.
 - When one of the two values is missing, the rule holds.
-- It stops a commit, or only warns with `level: warn`.
+- It is an error. With `level: warn` it is a warning.
 
 ## Add it in T3X
 
