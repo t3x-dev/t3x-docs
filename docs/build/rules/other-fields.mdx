@@ -1,0 +1,51 @@
+---
+slug: /schemas/rules/other-fields
+title: Other fields
+description: "Whether a section takes fields that the schema does not name."
+sidebar_position: 14
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+Whether a section takes fields that the schema does not name.
+
+| In a schema | For |
+| --- | --- |
+| `mode` | Sections and the whole schema |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      start: {type: string}
+mode: strict
+```
+
+This fits:
+
+```yaml
+trip:
+  start: '2027-04-10'
+```
+
+This does not fit:
+
+```yaml
+trip:
+  start: '2027-04-10'
+  weather: sunny
+```
+
+The schema has no field called weather.
+
+## Good to know
+
+- `mode: strict` says Not allowed. Without it, other fields are Allowed and listed as a warning.
+- It covers everything inside the section. A section inside can choose again.
+- Not allowed also finds spelling mistakes in names.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit** and open a section. The choice is at the top of its card.

@@ -1,0 +1,64 @@
+---
+slug: /schemas/rules/needed-when
+title: Needed when
+description: "A field has to be there only when another field has a certain value."
+sidebar_position: 17
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+A field has to be there only when another field has a certain value.
+
+| In a schema | For |
+| --- | --- |
+| `kind: needed_when` | Two fields |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      status: {enum: [to_book, booked, paid]}
+      reference: {type: string}
+rules:
+  - id: reference
+    kind: needed_when
+    at: trip
+    field: reference
+    when: status
+    is: [booked, paid]
+```
+
+This fits:
+
+```yaml
+trip:
+  status: to_book
+```
+
+```yaml
+trip:
+  status: booked
+  reference: JX-2041
+```
+
+This does not fit:
+
+```yaml
+trip:
+  status: booked
+```
+
+The trip is booked and has no reference.
+
+## Good to know
+
+- More than one value in `is` means "or": booked or paid.
+- Without `is`, the field is needed as soon as the other one is filled in.
+- Both fields are in the same section.
+- It is an error. With `level: warn` it is a warning.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the field and choose **Add rule**.

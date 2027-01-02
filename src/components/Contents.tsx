@@ -43,6 +43,7 @@ const GROUPS = [
       ['All parts at a glance', '/parts'],
       ['YOps, 18 exact operations', '/yops'],
       ['Schemas', '/schemas'],
+      ['All schema rules', '/schemas/rules'],
       ['Records', '/records'],
       ['Command line', '/preview/cli'],
       ['API', '/preview/api'],

@@ -1,0 +1,52 @@
+---
+slug: /schemas/rules/unique-by
+title: Unique by
+description: "Every item has this part, and no two items have the same one."
+sidebar_position: 11
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+Every item has this part, and no two items have the same one.
+
+| In a schema | For |
+| --- | --- |
+| `itemKey` | Lists of groups |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      hotels:
+        type: array
+        itemKey: name
+        items: {type: object, properties: {name: {type: string}}}
+```
+
+This fits:
+
+```yaml
+trip:
+  hotels: [{name: Sora Inn}, {name: Umi House}]
+```
+
+This does not fit:
+
+```yaml
+trip:
+  hotels: [{name: Sora Inn}, {name: Sora Inn}]
+```
+
+Two hotels have the same name.
+
+## Good to know
+
+- The part becomes the name of the item, so a change says which item it is about.
+- An item without this part breaks the rule too.
+- This word is from T3X. Other JSON Schema tools skip it.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the field and choose **Add rule**.

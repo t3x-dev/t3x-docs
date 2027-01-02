@@ -1,0 +1,60 @@
+---
+slug: /schemas/rules/compare
+title: Compare
+description: "One value has to come after, before, above or below another value, or be the same."
+sidebar_position: 16
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+One value has to come after, before, above or below another value, or be the same.
+
+| In a schema | For |
+| --- | --- |
+| `kind: condition` | Two fields |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      start: {type: string, format: date}
+      end: {type: string, format: date}
+rules:
+  - id: dates
+    kind: condition
+    at: trip
+    check: on_or_after
+    fields: [end, start]
+```
+
+This fits:
+
+```yaml
+trip:
+  start: '2027-04-10'
+  end: '2027-04-24'
+```
+
+This does not fit:
+
+```yaml
+trip:
+  start: '2027-04-10'
+  end: '2027-04-01'
+```
+
+The trip ends before it starts.
+
+## Good to know
+
+- Dates and times: `on_or_after`, `after`, `on_or_before`, `before`.
+- Numbers: `at_least`, `more_than`, `at_most`, `less_than`. Any two values: `same_as`.
+- Read it as a sentence: first field, comparison, second field.
+- When one of the two values is missing, the rule holds.
+- It is an error. With `level: warn` it is a warning.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the field and choose **Add rule**.

@@ -1,0 +1,44 @@
+---
+slug: /schemas/meaning
+title: Meaning
+description: The part of a schema that explains a field to people and AI. Nothing checks it.
+---
+
+Rules say what a value has to be. Meaning says what the field is for. T3X never checks it, so it can
+never stop a commit.
+
+AI reads it before it suggests a change. A few good words here save many corrections later.
+
+| Name | In a schema | What it says |
+| --- | --- | --- |
+| Description | `description` | What the field is |
+| Instructions | `contentGuidance` | How to fill it in |
+| Examples | `examples` | Good values |
+| Synonyms | `synonyms` | Other words that people use for it |
+| Only when mentioned | `mentioned` | AI suggests this part only when somebody talks about one of these things |
+| Meaning of the values | `choices` | What each of the allowed values means |
+| Question when missing | `gapQuestion` | What to ask when there is no value |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      goal:
+        type: string
+        description: Why we travel
+        contentGuidance: One short sentence, without dates.
+        examples: [See Kyoto in spring]
+        synonyms: [aim, purpose]
+        gapQuestion: What would make this trip a good one?
+      status:
+        enum: [to_book, booked]
+        choices:
+          to_book: Nobody has paid yet
+          booked: Paid, and the reference is known
+```
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the field and choose what to explain under **Add meaning**.

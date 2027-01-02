@@ -1,0 +1,46 @@
+---
+slug: /schemas/rules
+title: All rules
+description: Every rule that a schema can have, with an example of each.
+---
+
+import Link from '@docusaurus/Link';
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+T3X has 20 rules. Each one has one name, and it looks the same everywhere: the name, then its value, such as **Allowed values: to_book, booked**.
+
+## On a value
+
+<div className="doors rules">
+  <Link to="/schemas/rules/type"><b>Type</b><span>What kind of value the field holds, such as text, a number or a date.</span></Link>
+  <Link to="/schemas/rules/allowed-values"><b>Allowed values</b><span>The value has to be one of the values in this list.</span></Link>
+  <Link to="/schemas/rules/fixed-value"><b>Fixed value</b><span>The value has to be exactly this one.</span></Link>
+  <Link to="/schemas/rules/minimum"><b>Minimum</b><span>The number has to be this or more.</span></Link>
+  <Link to="/schemas/rules/maximum"><b>Maximum</b><span>The number has to be this or less.</span></Link>
+  <Link to="/schemas/rules/minimum-length"><b>Minimum length</b><span>A text needs at least this many characters. A list needs at least this many items.</span></Link>
+  <Link to="/schemas/rules/maximum-length"><b>Maximum length</b><span>A text has at most this many characters. A list has at most this many items.</span></Link>
+  <Link to="/schemas/rules/maximum-words"><b>Maximum words</b><span>The text has at most this many words.</span></Link>
+  <Link to="/schemas/rules/pattern"><b>Pattern</b><span>The text has to match this shape.</span></Link>
+  <Link to="/schemas/rules/items"><b>Items</b><span>What each item of the list has to be. Every item follows the same rules.</span></Link>
+  <Link to="/schemas/rules/unique-by"><b>Unique by</b><span>Every item has this part, and no two items have the same one.</span></Link>
+</div>
+
+## On a field or section
+
+<div className="doors rules">
+  <Link to="/schemas/rules/required"><b>Required</b><span>The field or section has to be there.</span></Link>
+  <Link to="/schemas/rules/source-required"><b>Source required</b><span>Every value has to say where it comes from, such as a chat, a file or a web page.</span></Link>
+  <Link to="/schemas/rules/other-fields"><b>Other fields</b><span>Whether a section takes fields that the schema does not name.</span></Link>
+  <Link to="/schemas/rules/repeated-section"><b>Repeated section</b><span>The section holds many entries with names, and each one has the same fields.</span></Link>
+</div>
+
+## Between fields
+
+<div className="doors rules">
+  <Link to="/schemas/rules/compare"><b>Compare</b><span>One value has to come after, before, above or below another value, or be the same.</span></Link>
+  <Link to="/schemas/rules/needed-when"><b>Needed when</b><span>A field has to be there only when another field has a certain value.</span></Link>
+  <Link to="/schemas/rules/points-to"><b>Points to</b><span>The value has to be the name of something that is in a list or a repeated section.</span></Link>
+  <Link to="/schemas/rules/own-function"><b>Own function</b><span>A rule of your own, for what no other rule can say.</span></Link>
+  <Link to="/schemas/rules/required-relation"><b>Required relation</b><span>Two parts of the document need a named connection between them.</span></Link>
+</div>

@@ -1,0 +1,92 @@
+---
+slug: /schemas/rules/type
+title: Type
+description: "What kind of value the field holds, such as text, a number or a date."
+sidebar_position: 1
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+What kind of value the field holds, such as text, a number or a date.
+
+| In a schema | For |
+| --- | --- |
+| `type` | Every field |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      start: {type: string, format: date}
+```
+
+This fits:
+
+```yaml
+trip:
+  start: '2027-04-10'
+```
+
+This does not fit:
+
+```yaml
+trip:
+  start: next April
+```
+
+```yaml
+trip:
+  start: '2027-02-30'
+```
+
+The text is not a date.
+
+## Good to know
+
+- A date, an email or an amount of money is text with a checked `format`.
+- A date has to exist. 30 February does not fit.
+- A field without a type takes any value.
+- A format that T3X does not know is a note for people and AI. Nothing checks it.
+
+## Basic types
+
+| Name | `type` | Example |
+| --- | --- | --- |
+| Text | `string` | `See Kyoto` |
+| Number | `number` | `12.5` |
+| Whole number | `integer` | `4` |
+| Yes or no | `boolean` | `true` |
+| List | `array` | `[Kyoto, Nara]` |
+| Group | `object` | `{ name: Sora Inn }` |
+| Empty | `null` | `null` |
+
+## Checked formats
+
+These are text with `type: string` and a `format`.
+
+| Name | `format` | Example |
+| --- | --- | --- |
+| Date | `date` | `2027-04-10` |
+| Date and time | `date-time` | `2027-04-10T09:30:00+09:00` |
+| Time with offset | `time` | `15:00:00+09:00` |
+| Duration | `duration` | `PT1H30M` |
+| Email | `email` | `mia@example.com` |
+| Web address | `uri` | `https://example.com/plan` |
+| Domain | `hostname` | `example.com` |
+| IPv4 address | `ipv4` | `192.0.2.10` |
+| IPv6 address | `ipv6` | `2001:db8::1` |
+| UUID | `uuid` | `0f6d2c11-4a7e-4a1d-9b3f-8c5e2a7d1b40` |
+| Time | `time-local` | `15:00:00` |
+| Exact number | `decimal` | `0.10` |
+| Month | `yearmonth` | `2027-04` |
+| Phone | `phone-number` | `+61255500123` |
+| Currency | `currency` | `JPY` |
+| Color | `hex-color-code` | `#15171a` |
+| File type | `media-type` | `image/png` |
+| Money | `money` | `4200.00 AUD` |
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open a field and choose its type.

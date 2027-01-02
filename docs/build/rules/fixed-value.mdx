@@ -1,0 +1,50 @@
+---
+slug: /schemas/rules/fixed-value
+title: Fixed value
+description: "The value has to be exactly this one."
+sidebar_position: 3
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+The value has to be exactly this one.
+
+| In a schema | For |
+| --- | --- |
+| `const` | Every field |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      currency: {const: AUD}
+```
+
+This fits:
+
+```yaml
+trip:
+  currency: AUD
+```
+
+This does not fit:
+
+```yaml
+trip:
+  currency: JPY
+```
+
+Only AUD fits.
+
+## Good to know
+
+- Use it for a value that never changes, such as a version or a kind.
+- It does not fill in the value. Somebody still writes it.
+- It is an error. Under `warn` it is a warning.
+- A field that is left out does not break it. Add Required when the value must be there.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the field and choose **Add rule**.

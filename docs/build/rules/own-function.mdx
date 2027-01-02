@@ -1,0 +1,72 @@
+---
+slug: /schemas/rules/own-function
+title: Own function
+description: "A rule of your own, for what no other rule can say."
+sidebar_position: 19
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+A rule of your own, for what no other rule can say.
+
+| In a schema | For |
+| --- | --- |
+| `functions` | Any fields |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      start: {type: string, format: date}
+      end: {type: string, format: date}
+      rest_day: {type: string, format: date}
+rules:
+  - id: rest
+    kind: condition
+    at: trip
+    check: long_trip_rest
+    fields: [start, end, rest_day]
+functions:
+  long_trip_rest:
+    says: A trip of more than 14 days needs a rest day.
+    takes: [from, to, rest]
+    check:
+      or:
+        - {<=: [{days_between: [{var: from}, {var: to}]}, 14]}
+        - {'!!': {var: rest}}
+    examples:
+      fits: [['2027-04-10', '2027-04-12', null]]
+      breaks: [['2027-04-01', '2027-04-30', null]]
+```
+
+This fits:
+
+```yaml
+trip:
+  start: '2027-04-10'
+  end: '2027-04-12'
+```
+
+This does not fit:
+
+```yaml
+trip:
+  start: '2027-04-01'
+  end: '2027-04-30'
+```
+
+The trip has 29 days between start and end, and no rest day.
+
+## Good to know
+
+- It is data in the style of JSON Logic and never a script. It cannot repeat itself, reach the network or change a value.
+- It brings examples that fit and that break it. T3X runs them first, and refuses a function that answers wrong.
+- This is the only place where a rule can use "or" between different questions.
+- When a value is missing, the rule holds.
+- Use another rule first. This one is for the unusual case.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit** and open the **Rules** tab.

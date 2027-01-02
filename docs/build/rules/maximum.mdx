@@ -1,0 +1,50 @@
+---
+slug: /schemas/rules/maximum
+title: Maximum
+description: "The number has to be this or less."
+sidebar_position: 5
+---
+
+{/* Written by packages/yschema/scripts/write-rule-docs.mjs in t3x-core. Change the guide there. */}
+
+The number has to be this or less.
+
+| In a schema | For |
+| --- | --- |
+| `maximum` | Numbers |
+
+## Example
+
+```yaml
+nodes:
+  trip:
+    slots:
+      people: {type: integer, maximum: 8}
+```
+
+This fits:
+
+```yaml
+trip:
+  people: 8
+```
+
+This does not fit:
+
+```yaml
+trip:
+  people: 9
+```
+
+The number is above 8.
+
+## Good to know
+
+- The maximum itself fits.
+- Use it with Minimum for a range.
+- It is an error. Under `warn` it is a warning.
+- A field that is left out does not break it. Add Required when the value must be there.
+
+## Add it in T3X
+
+Open **Schema**, choose **Edit**, open the field and choose **Add rule**.
